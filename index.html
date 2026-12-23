@@ -1,0 +1,2644 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KriVallé Beauty | Tu belleza, tu esencia</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,500&display=swap');
+
+:root{
+    --lila:#c8b1e4;
+    --lavanda:#eee5fa;
+    --morado:#79569c;
+    --oscuro:#392b43;
+    --rosa:#f8dce8;
+    --crema:#fffcf7;
+    --dorado:#bd9b65;
+    --gris:#897c91;
+    --borde:#e9deef;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--crema);
+    color:var(--oscuro);
+    font-family:'DM Sans',Arial,sans-serif;
+}
+
+h1,h2,h3{
+    font-family:'Playfair Display',Georgia,serif;
+}
+
+button,input,select,textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+img{
+    width:100%;
+    object-fit:cover;
+}
+
+button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.promocion{
+    background:var(--oscuro);
+    color:white;
+    padding:12px;
+    text-align:center;
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+header{
+    background:white;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    align-items:center;
+    padding:25px 5%;
+}
+
+.marca{
+    text-align:center;
+}
+
+.logo{
+    font-family:'Playfair Display',Georgia,serif;
+    font-style:italic;
+    font-size:48px;
+    color:var(--morado);
+}
+
+.sublogo{
+    font-size:11px;
+    letter-spacing:9px;
+}
+
+.mini{
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+.acciones{
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+}
+
+.icono{
+    background:none;
+    border:none;
+    font-size:24px;
+    color:var(--morado);
+}
+
+.contador{
+    font-size:11px;
+    background:var(--morado);
+    color:white;
+    padding:4px 7px;
+    border-radius:50%;
+}
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:#fffcf7f5;
+    backdrop-filter:blur(15px);
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:28px;
+    padding:18px;
+    border-block:1px solid var(--borde);
+}
+
+nav a{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+nav a:hover{
+    color:var(--morado);
+}
+
+.hero{
+    display:grid;
+    grid-template-columns:46% 54%;
+    min-height:590px;
+    background:linear-gradient(135deg,#eee1fa,#f9e4ec);
+}
+
+.hero-texto{
+    padding:70px 12%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    animation:entrada .8s ease;
+}
+
+.hero h1{
+    font-size:clamp(45px,5.5vw,85px);
+    font-weight:400;
+    line-height:1.1;
+    margin:25px 0;
+}
+
+.hero em{
+    color:var(--morado);
+}
+
+.hero p{
+    line-height:1.9;
+    margin-bottom:25px;
+}
+
+.hero-foto{
+    background:url('imagenes/portada.jpg') center/cover,
+    linear-gradient(135deg,#d6bfe9,#f5d7e5);
+    min-height:350px;
+    position:relative;
+}
+
+.sello{
+    position:absolute;
+    bottom:25px;
+    right:25px;
+    background:var(--crema);
+    border:1px solid var(--dorado);
+    width:115px;
+    height:115px;
+    border-radius:50%;
+    display:grid;
+    place-content:center;
+    text-align:center;
+    color:var(--morado);
+    transform:rotate(-10deg);
+    font-size:12px;
+}
+
+.sello strong{
+    font-family:Georgia,serif;
+    font-size:28px;
+}
+
+@keyframes entrada{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.boton{
+    background:var(--morado);
+    color:white;
+    border:1px solid var(--morado);
+    border-radius:8px;
+    padding:13px 22px;
+    display:inline-block;
+    font-size:13px;
+    font-weight:600;
+    transition:.25s;
+}
+
+.boton:hover{
+    background:var(--oscuro);
+    color:white;
+}
+
+.secundario{
+    background:white;
+    color:var(--morado);
+}
+
+.completo{
+    width:100%;
+    margin-top:10px;
+}
+
+.beneficios{
+    background:white;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    padding:25px 5%;
+    text-align:center;
+    border-bottom:1px solid var(--borde);
+}
+
+.beneficio{
+    padding:15px;
+}
+
+.beneficio span{
+    display:block;
+    font-size:28px;
+    color:var(--morado);
+    margin-bottom:8px;
+}
+
+.beneficio p{
+    color:var(--gris);
+    font-size:12px;
+    margin-top:5px;
+}
+
+.seccion{
+    max-width:1500px;
+    margin:auto;
+    padding:65px 5%;
+}
+
+.titulo{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.titulo .mini{
+    color:var(--dorado);
+}
+
+.titulo h2{
+    font-size:clamp(30px,4vw,46px);
+    font-weight:400;
+    margin:12px 0;
+}
+
+.titulo p{
+    color:var(--gris);
+    font-size:14px;
+}
+
+.categorias{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+}
+
+.categoria{
+    height:350px;
+    position:relative;
+    overflow:hidden;
+    border-radius:140px 140px 12px 12px;
+    background:var(--lavanda);
+}
+
+.categoria img{
+    height:100%;
+    transition:.5s;
+}
+
+.categoria:hover img{
+    transform:scale(1.07);
+}
+
+.categoria-info{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    padding:65px 15px 25px;
+    background:linear-gradient(transparent,#392b43df);
+    color:white;
+    text-align:center;
+}
+
+.categoria-info h3{
+    font-size:32px;
+    font-weight:400;
+    margin-bottom:8px;
+}
+
+.categoria-info p{
+    font-size:12px;
+}
+
+.fondo-catalogo{
+    background:#fcf8ff;
+}
+
+.herramientas{
+    display:flex;
+    gap:15px;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+input,select,textarea{
+    border:1px solid var(--borde);
+    background:white;
+    color:var(--oscuro);
+    border-radius:8px;
+    padding:12px;
+}
+
+.buscador{
+    flex:1;
+    min-width:170px;
+    max-width:450px;
+}
+
+.filtros{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.filtro{
+    border:1px solid var(--borde);
+    background:white;
+    color:var(--morado);
+    border-radius:25px;
+    padding:10px 20px;
+    font-size:12px;
+}
+
+.filtro.activo,.filtro:hover{
+    background:var(--morado);
+    color:white;
+}
+
+.muted{
+    font-size:13px;
+    color:var(--gris);
+    line-height:1.7;
+}
+
+.productos{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:23px;
+    margin-top:20px;
+}
+
+.producto{
+    background:white;
+    border:1px solid var(--borde);
+    border-radius:12px;
+    overflow:hidden;
+    position:relative;
+    transition:.3s;
+}
+
+.producto:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px #79569c18;
+}
+
+.foto{
+    height:260px;
+    overflow:hidden;
+    background:var(--lavanda);
+    cursor:pointer;
+}
+
+.foto img{
+    height:100%;
+    transition:.5s;
+}
+
+.producto:hover img{
+    transform:scale(1.04);
+}
+
+.etiqueta{
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:white;
+    color:var(--morado);
+    padding:7px 10px;
+    border-radius:5px;
+    font-size:9px;
+    letter-spacing:1px;
+    font-weight:700;
+    z-index:1;
+}
+
+.corazon{
+    position:absolute;
+    right:12px;
+    top:12px;
+    width:37px;
+    height:37px;
+    border-radius:50%;
+    border:none;
+    background:white;
+    color:var(--morado);
+    font-size:23px;
+    z-index:1;
+}
+
+.corazon.guardado{
+    background:#ffe5ef;
+    color:#c95085;
+}
+
+.info{
+    padding:18px;
+}
+
+.tipo{
+    font-size:10px;
+    letter-spacing:2px;
+    color:var(--gris);
+    text-transform:uppercase;
+}
+
+.info h3{
+    font-size:19px;
+    margin:10px 0;
+}
+
+.descripcion{
+    font-size:12px;
+    color:var(--gris);
+    min-height:40px;
+    line-height:1.6;
+}
+
+.precio{
+    font-size:22px;
+    font-weight:700;
+    color:var(--morado);
+    margin:12px 0;
+}
+
+.precio del{
+    font-size:12px;
+    color:#aaa;
+    font-weight:400;
+}
+
+.stock{
+    font-size:11px;
+    color:#64866a;
+    margin-bottom:12px;
+}
+
+.agregar{
+    width:100%;
+    background:var(--lavanda);
+    color:var(--morado);
+    border:none;
+    border-radius:7px;
+    padding:12px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.agregar:hover{
+    background:var(--morado);
+    color:white;
+}
+
+.editorial{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:#e9dbf5;
+    min-height:420px;
+}
+
+.editorial-foto{
+    background:url('imagenes/coleccion.jpg') center/cover,
+    #d6bfe9;
+    min-height:320px;
+}
+
+.editorial-texto{
+    padding:55px 12%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+.editorial h2{
+    font-size:48px;
+    font-weight:400;
+    margin:20px 0;
+}
+
+.editorial p{
+    line-height:1.8;
+}
+
+.codigo{
+    border:1px dashed var(--morado);
+    padding:13px 20px;
+    color:var(--morado);
+    letter-spacing:3px;
+    font-weight:700;
+    margin:20px 0;
+}
+
+.historia{
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+    line-height:1.9;
+    color:var(--gris);
+}
+
+.fundadoras{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    max-width:850px;
+    margin:35px auto;
+    gap:25px;
+    text-align:center;
+}
+
+.fundadora img{
+    width:190px;
+    max-width:100%;
+    height:230px;
+    border-radius:100px 100px 10px 10px;
+    background:var(--lavanda);
+}
+
+.fundadora h3{
+    color:var(--morado);
+    font-size:25px;
+    margin:12px 0;
+}
+
+.preguntas{
+    max-width:850px;
+    margin:auto;
+}
+
+details{
+    border:1px solid var(--borde);
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:12px;
+}
+
+summary{
+    cursor:pointer;
+    font-weight:600;
+}
+
+details p{
+    margin-top:15px;
+    color:var(--gris);
+    line-height:1.8;
+    font-size:13px;
+}
+
+footer{
+    background:var(--oscuro);
+    color:white;
+    padding:50px 6% 20px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
+    gap:30px;
+}
+
+footer h3{
+    margin-bottom:15px;
+}
+
+footer p,footer a{
+    display:block;
+    font-size:13px;
+    line-height:2;
+    color:#e0d1e9;
+}
+
+.copyright{
+    border-top:1px solid #ffffff25;
+    margin-top:30px;
+    padding-top:20px;
+    text-align:center;
+    font-size:11px;
+}
+
+dialog{
+    border:none;
+    border-radius:18px;
+    width:650px;
+    max-width:94%;
+    max-height:90vh;
+    margin:auto;
+    padding:25px;
+    overflow-y:auto;
+    color:var(--oscuro);
+    box-shadow:0 25px 80px #392b4340;
+}
+
+dialog::backdrop{
+    background:#392b4380;
+    backdrop-filter:blur(4px);
+}
+
+#modalCarrito{
+    margin:0 0 0 auto;
+    height:100dvh;
+    max-height:100dvh;
+    width:460px;
+    border-radius:0;
+}
+
+.cabecera{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-bottom:18px;
+    margin-bottom:20px;
+    border-bottom:1px solid var(--borde);
+}
+
+.cerrar{
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:var(--lavanda);
+    color:var(--morado);
+    font-size:24px;
+}
+
+.item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:15px 0;
+    border-bottom:1px solid var(--borde);
+}
+
+.item img{
+    width:75px;
+    height:90px;
+    border-radius:8px;
+}
+
+.item-info{
+    flex:1;
+    font-size:13px;
+}
+
+.cantidad{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:10px;
+}
+
+.cantidad button{
+    border:1px solid var(--borde);
+    background:white;
+    border-radius:5px;
+    width:28px;
+    height:28px;
+}
+
+.resumen{
+    background:#faf5ff;
+    padding:18px;
+    border-radius:10px;
+    margin:15px 0;
+}
+
+.fila{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin:12px 0;
+    font-size:14px;
+}
+
+.total{
+    font-weight:700;
+    font-size:21px;
+    border-top:1px solid var(--borde);
+    padding-top:15px;
+}
+
+.cupon{
+    display:flex;
+    gap:8px;
+    margin:15px 0;
+}
+
+.cupon input{
+    flex:1;
+    min-width:0;
+}
+
+.barra{
+    height:7px;
+    background:#e7d8f2;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:10px;
+}
+
+#progreso{
+    height:100%;
+    background:var(--morado);
+    transition:.3s;
+}
+
+.detalle{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.detalle img{
+    height:320px;
+    border-radius:10px;
+}
+
+.detalle h2{
+    margin:15px 0;
+}
+
+form label{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:7px;
+}
+
+form input,form select,form textarea{
+    width:100%;
+    margin-bottom:15px;
+}
+
+.columnas{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.aviso{
+    background:var(--lavanda);
+    padding:14px;
+    border-radius:8px;
+    font-size:12px;
+    line-height:1.7;
+    margin:15px 0;
+}
+
+.pasos{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    margin:20px 0;
+}
+
+.paso{
+    font-size:11px;
+    text-align:center;
+    flex:1;
+    color:var(--gris);
+}
+
+.paso span{
+    display:grid;
+    place-content:center;
+    margin:0 auto 7px;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:var(--lavanda);
+}
+
+.paso.activo span{
+    background:var(--morado);
+    color:white;
+}
+
+.etapa{
+    display:none;
+}
+
+.etapa.activa{
+    display:block;
+    animation:entrada .3s ease;
+}
+
+.etapa h3{
+    margin-bottom:20px;
+}
+
+.tarjeta{
+    background:linear-gradient(135deg,#79569c,#c8b1e4);
+    border-radius:15px;
+    color:white;
+    padding:25px;
+    margin:20px 0;
+}
+
+.chip{
+    width:43px;
+    height:30px;
+    border-radius:6px;
+    background:linear-gradient(135deg,#f0d59d,#bd9b65);
+    margin:20px 0;
+}
+
+.numero{
+    font-size:22px;
+    letter-spacing:3px;
+    margin:20px 0;
+}
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translate(-50%,150px);
+    background:var(--oscuro);
+    color:white;
+    padding:15px 25px;
+    border-radius:10px;
+    z-index:100;
+    transition:.3s;
+    font-size:13px;
+    max-width:90%;
+}
+
+.toast.visible{
+    transform:translate(-50%,0);
+}
+
+.vacio{
+    grid-column:1/-1;
+    text-align:center;
+    padding:35px;
+    color:var(--gris);
+}
+
+@media(max-width:1000px){
+    .productos{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+}
+
+@media(max-width:750px){
+    header{
+        grid-template-columns:1fr 1fr;
+    }
+
+    header>.mini{
+        display:none;
+    }
+
+    .logo{
+        font-size:32px;
+    }
+
+    .acciones{
+        gap:8px;
+    }
+
+    nav{
+        gap:13px;
+    }
+
+    nav a{
+        font-size:10px;
+    }
+
+    .hero,.editorial,.detalle{
+        grid-template-columns:1fr;
+    }
+
+    .hero-texto{
+        padding:45px 7%;
+    }
+
+    .beneficios{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .categorias{
+        gap:10px;
+    }
+
+    .categoria{
+        height:210px;
+        border-radius:65px 65px 8px 8px;
+    }
+
+    .categoria-info h3{
+        font-size:18px;
+    }
+
+    .categoria-info p{
+        font-size:10px;
+    }
+
+    .productos{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+    }
+
+    .foto{
+        height:190px;
+    }
+
+    .info{
+        padding:12px;
+    }
+
+    .info h3{
+        font-size:16px;
+    }
+
+    .fundadoras{
+        gap:10px;
+    }
+
+    .fundadora img{
+        height:155px;
+    }
+
+    .fundadora h3{
+        font-size:19px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .columnas{
+        grid-template-columns:1fr;
+        gap:0;
+    }
+
+    .seccion{
+        padding:45px 4%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="promocion">
+    ✦ ENVÍO GRATIS DESDE $50 · BEAUTY SEASON 2026 ✦
+</div>
+
+<header id="inicio">
+
+    <div class="mini" style="color:#bd9b65">
+        Beauty with love ♡
+    </div>
+
+    <a class="marca" href="#inicio">
+        <div class="logo">KriVallé</div>
+        <div class="sublogo">BEAUTY</div>
+    </a>
+
+    <div class="acciones">
+
+        <button class="icono" title="Buscar"
+        onclick="irBuscar()">⌕</button>
+
+        <button class="icono" title="Favoritos"
+        onclick="filtrar('Favoritos');irCatalogo()">
+            ♡ <span class="contador" id="numFavoritos">0</span>
+        </button>
+
+        <button class="icono" title="Mi cuenta"
+        onclick="abrirCuenta()">♙</button>
+
+        <button class="icono" title="Carrito"
+        onclick="abrir('modalCarrito')">
+            🛍 <span class="contador" id="numCarrito">0</span>
+        </button>
+
+    </div>
+
+</header>
+
+<nav>
+    <a href="#inicio">INICIO</a>
+    <a href="#catalogo" onclick="filtrar('Todos')">SHOP ALL</a>
+    <a href="#catalogo" onclick="filtrar('Maquillaje')">MAKEUP</a>
+    <a href="#catalogo" onclick="filtrar('Skincare')">SKINCARE</a>
+    <a href="#catalogo" onclick="filtrar('Accesorios')">ACCESSORIES</a>
+    <a href="#catalogo" onclick="filtrar('Ofertas')">SALE</a>
+    <a href="#nosotras">NOSOTRAS</a>
+    <a href="#!" onclick="abrirSeguimiento();return false">MI PEDIDO</a>
+</nav>
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-texto">
+
+        <div class="mini">The soft girl collection · 01</div>
+
+        <h1>Pretty looks.<br><em>Powerful you.</em></h1>
+
+        <p>
+            Descubre una nueva forma de amar tu belleza.
+            Maquillaje, cuidado facial y joyería que
+            transforman cada día en un momento especial.
+        </p>
+
+        <a href="#catalogo" class="boton">
+            Explorar colección →
+        </a>
+
+    </div>
+
+    <div class="hero-foto">
+        <div class="sello">
+            MADE WITH
+            <strong>Love ♡</strong>
+            EST. 2026
+        </div>
+    </div>
+
+</section>
+
+<div class="beneficios">
+
+    <div class="beneficio">
+        <span>✧</span>
+        <strong>Beauty Essentials</strong>
+        <p>Una selección para ti</p>
+    </div>
+
+    <div class="beneficio">
+        <span>♧</span>
+        <strong>Envíos nacionales</strong>
+        <p>A todo Ecuador</p>
+    </div>
+
+    <div class="beneficio">
+        <span>♡</span>
+        <strong>Hecho con amor</strong>
+        <p>Cada detalle importa</p>
+    </div>
+
+    <div class="beneficio">
+        <span>♔</span>
+        <strong>Beauty Club</strong>
+        <p>Tu espacio de belleza</p>
+    </div>
+
+</div>
+
+<section class="seccion">
+
+    <div class="titulo">
+        <div class="mini">Your everyday essentials</div>
+        <h2>Elige tu momento de belleza</h2>
+        <p>Encuentra todo lo que necesitas para brillar.</p>
+    </div>
+
+    <div class="categorias">
+
+        <a href="#catalogo" class="categoria"
+        onclick="filtrar('Maquillaje')">
+
+            <img src="imagenes/maquillaje.jpg" alt="Makeup">
+
+            <div class="categoria-info">
+                <h3>Makeup</h3>
+                <p>SHOP NOW →</p>
+            </div>
+
+        </a>
+
+        <a href="#catalogo" class="categoria"
+        onclick="filtrar('Skincare')">
+
+            <img src="imagenes/skincare.jpg" alt="Skincare">
+
+            <div class="categoria-info">
+                <h3>Skincare</h3>
+                <p>SHOP NOW →</p>
+            </div>
+
+        </a>
+
+        <a href="#catalogo" class="categoria"
+        onclick="filtrar('Accesorios')">
+
+            <img src="imagenes/accesorios.jpg" alt="Joyería">
+
+            <div class="categoria-info">
+                <h3>Accessories</h3>
+                <p>SHOP NOW →</p>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+<div class="fondo-catalogo">
+
+<section class="seccion" id="catalogo">
+
+    <div class="titulo">
+        <div class="mini">The beauty edit</div>
+        <h2>Pretty little favorites</h2>
+        <p>Tu próxima obsesión de belleza está aquí.</p>
+    </div>
+
+    <div class="herramientas">
+
+        <input id="buscar" class="buscador"
+        type="search" placeholder="⌕ Buscar productos..."
+        oninput="mostrarProductos()">
+
+        <select id="orden" onchange="mostrarProductos()">
+            <option value="normal">Recomendados</option>
+            <option value="menor">Menor precio</option>
+            <option value="mayor">Mayor precio</option>
+            <option value="az">Nombre A-Z</option>
+        </select>
+
+    </div>
+
+    <div class="filtros" id="filtros"></div>
+
+    <p class="muted" id="resultados"></p>
+
+    <div class="productos" id="productos"></div>
+
+</section>
+
+</div>
+
+<section class="editorial">
+
+    <div class="editorial-foto"></div>
+
+    <div class="editorial-texto">
+        <div class="mini">A little treat for you</div>
+        <h2>Good skin.<br>Good mood.</h2>
+        <p>Disfruta un 10% de descuento en tu pedido.</p>
+        <div class="codigo">KRIVALLE10</div>
+        <a href="#catalogo" class="boton">
+            Descubrir favoritos →
+        </a>
+    </div>
+
+</section>
+
+<section class="seccion" id="nosotras">
+
+    <div class="titulo">
+        <div class="mini">Meet the girls</div>
+        <h2>Tres nombres, un sueño</h2>
+    </div>
+
+    <p class="historia">
+        KriVallé Beauty nace de la unión de Kristhell,
+        Valentina y Valeria. Nuestro propósito es ofrecer
+        una experiencia de belleza que combine elegancia,
+        creatividad, confianza y amor propio. Creemos que
+        cada persona merece sentirse especial y expresar
+        su esencia a través de su estilo.
+    </p>
+
+    <div class="fundadoras">
+
+        <div class="fundadora">
+            <img src="imagenes/kristhell.jpg" alt="Kristhell">
+            <h3>Kristhell</h3>
+            <p class="muted">Cofundadora</p>
+        </div>
+
+        <div class="fundadora">
+            <img src="imagenes/valentina.jpg" alt="Valentina">
+            <h3>Valentina</h3>
+            <p class="muted">Cofundadora</p>
+        </div>
+
+        <div class="fundadora">
+            <img src="imagenes/valeria.jpg" alt="Valeria">
+            <h3>Valeria</h3>
+            <p class="muted">Cofundadora</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="seccion">
+
+    <div class="titulo">
+        <div class="mini">We are here for you</div>
+        <h2>Preguntas frecuentes</h2>
+    </div>
+
+    <div class="preguntas">
+
+        <details>
+            <summary>¿Realizan envíos a todo Ecuador?</summary>
+            <p>La tienda permite simular entregas en las 24 provincias.</p>
+        </details>
+
+        <details>
+            <summary>¿Cuánto cuesta el envío?</summary>
+            <p>El envío cuesta $3 y es gratuito desde $50 en productos.</p>
+        </details>
+
+        <details>
+            <summary>¿Qué métodos de pago aceptan?</summary>
+            <p>Tarjeta, transferencia y efectivo contra entrega, en modo demostración.</p>
+        </details>
+
+        <details>
+            <summary>¿Cómo consulto mi pedido?</summary>
+            <p>Ingresa tu código en Mi pedido para consultar su registro local.</p>
+        </details>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+            <h2 style="font-size:38px;font-style:italic">
+                KriVallé
+            </h2>
+            <p style="letter-spacing:5px">BEAUTY</p>
+            <p>Tu belleza, tu esencia.</p>
+            <p>Quevedo, Ecuador.</p>
+        </div>
+
+        <div>
+            <h3>Explorar</h3>
+            <a href="#inicio">Inicio</a>
+            <a href="#catalogo">Productos</a>
+            <a href="#nosotras">Nuestra historia</a>
+        </div>
+
+        <div>
+            <h3>Servicio al cliente</h3>
+            <a href="#!" onclick="abrirCuenta();return false">Mi cuenta</a>
+            <a href="#!" onclick="abrirSeguimiento();return false">Mi pedido</a>
+            <a href="#!" onclick="abrir('modalCarrito');return false">Mi carrito</a>
+        </div>
+
+        <div>
+            <h3>Métodos de pago</h3>
+            <p>VISA · MASTERCARD</p>
+            <p>Transferencia bancaria</p>
+            <p>Efectivo contra entrega</p>
+            <p>Pagos simulados</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 KriVallé Beauty · Proyecto académico · Diseñado con amor ♡
+    </div>
+
+</footer>
+
+<!-- CARRITO -->
+
+<dialog id="modalCarrito">
+
+    <div class="cabecera">
+        <h2>My beauty bag ♡</h2>
+        <button class="cerrar" onclick="cerrar('modalCarrito')">×</button>
+    </div>
+
+    <div class="resumen">
+        <p class="muted" id="mensajeEnvio"></p>
+        <div class="barra">
+            <div id="progreso"></div>
+        </div>
+    </div>
+
+    <div id="itemsCarrito"></div>
+
+    <div class="cupon">
+        <input id="cupon" placeholder="Código promocional">
+        <button class="boton" onclick="aplicarCupon()">Aplicar</button>
+    </div>
+
+    <div id="totalesCarrito"></div>
+
+    <button class="boton completo" onclick="iniciarCompra()">
+        Finalizar compra →
+    </button>
+
+    <button class="boton secundario completo"
+    onclick="cerrar('modalCarrito')">
+        Seguir comprando
+    </button>
+
+</dialog>
+
+<!-- DETALLE DEL PRODUCTO -->
+
+<dialog id="modalProducto" style="width:800px">
+
+    <div class="cabecera">
+        <span class="mini">Beauty details</span>
+        <button class="cerrar" onclick="cerrar('modalProducto')">×</button>
+    </div>
+
+    <div id="detalleProducto"></div>
+
+</dialog>
+
+<!-- PERFIL -->
+
+<dialog id="modalCuenta">
+
+    <div class="cabecera">
+        <h2>Beauty Club ♡</h2>
+        <button class="cerrar" onclick="cerrar('modalCuenta')">×</button>
+    </div>
+
+    <div id="contenidoCuenta"></div>
+
+</dialog>
+
+<!-- COMPRA -->
+
+<dialog id="modalCompra">
+
+    <div class="cabecera">
+        <h2>Finalizar compra</h2>
+        <button class="cerrar" onclick="cerrar('modalCompra')">×</button>
+    </div>
+
+    <div class="aviso">
+        Proyecto académico. Utiliza datos ficticios.
+        No se realizarán cobros ni entregas reales.
+    </div>
+
+    <div class="pasos" id="pasos"></div>
+
+    <form id="formCompra" onsubmit="confirmarCompra(event)">
+
+        <div class="etapa activa" id="etapa1">
+
+            <h3>Información del cliente</h3>
+
+            <div class="columnas">
+                <div>
+                    <label>Nombres</label>
+                    <input id="nombre" required>
+                </div>
+                <div>
+                    <label>Apellidos</label>
+                    <input id="apellido" required>
+                </div>
+            </div>
+
+            <label>Correo electrónico</label>
+            <input id="correo" type="email" required
+            placeholder="ana@example.com">
+
+            <label>Teléfono</label>
+            <input id="telefono" type="tel" required
+            pattern="[0-9]{10}" placeholder="0990000000">
+
+            <button type="button" class="boton completo"
+            onclick="siguientePaso()">Continuar →</button>
+
+        </div>
+
+        <div class="etapa" id="etapa2">
+
+            <h3>Dirección de entrega</h3>
+
+            <div class="columnas">
+
+                <div>
+                    <label>Provincia</label>
+                    <select id="provincia" required></select>
+                </div>
+
+                <div>
+                    <label>Ciudad</label>
+                    <input id="ciudad" required>
+                </div>
+
+            </div>
+
+            <label>Calle principal</label>
+            <input id="direccion" required>
+
+            <label>Calle secundaria</label>
+            <input id="secundaria">
+
+            <label>Referencia</label>
+            <textarea id="referencia"></textarea>
+
+            <label>Tipo de entrega</label>
+
+            <select id="entrega">
+                <option value="domicilio">Envío a domicilio</option>
+                <option value="retiro">Retiro en tienda</option>
+            </select>
+
+            <button type="button" class="boton secundario"
+            onclick="cambiarPaso(1)">← Atrás</button>
+
+            <button type="button" class="boton"
+            onclick="siguientePaso()">Continuar →</button>
+
+        </div>
+
+        <div class="etapa" id="etapa3">
+
+            <h3>Método de pago</h3>
+
+            <label>Selecciona tu método de pago</label>
+
+            <select id="pago" onchange="mostrarPago()">
+                <option>Tarjeta de crédito o débito</option>
+                <option>Transferencia bancaria</option>
+                <option>Efectivo contra entrega</option>
+            </select>
+
+            <div id="contenidoPago"></div>
+
+            <button type="button" class="boton secundario"
+            onclick="cambiarPaso(2)">← Atrás</button>
+
+            <button type="button" class="boton"
+            onclick="siguientePaso()">Revisar pedido →</button>
+
+        </div>
+
+        <div class="etapa" id="etapa4">
+
+            <h3>Confirma tu pedido</h3>
+
+            <div id="resumenCompra"></div>
+
+            <label style="display:flex;align-items:center;gap:10px">
+                <input type="checkbox" id="aceptar" required
+                style="width:18px;margin:0">
+                Confirmo que es una compra simulada.
+            </label>
+
+            <button type="button" class="boton secundario"
+            onclick="cambiarPaso(3)">← Atrás</button>
+
+            <button type="submit" class="boton">
+                Confirmar pedido ♡
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- CONFIRMACION -->
+
+<dialog id="modalExito">
+
+    <div style="text-align:center">
+
+        <div style="font-size:75px;color:#79569c">♡</div>
+
+        <h2 style="font-size:35px">Thank you, beautiful!</h2>
+
+        <p class="muted">Tu pedido de demostración fue registrado.</p>
+
+        <div id="confirmacion" class="resumen"></div>
+
+        <button class="boton completo"
+        onclick="descargarComprobante()">
+            Descargar comprobante
+        </button>
+
+        <button class="boton secundario completo"
+        onclick="cerrar('modalExito');abrirSeguimiento()">
+            Consultar pedido
+        </button>
+
+        <button class="boton secundario completo"
+        onclick="cerrar('modalExito')">
+            Seguir comprando
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- SEGUIMIENTO -->
+
+<dialog id="modalSeguimiento">
+
+    <div class="cabecera">
+        <h2>Track your order</h2>
+        <button class="cerrar" onclick="cerrar('modalSeguimiento')">×</button>
+    </div>
+
+    <p class="muted">
+        Consulta los pedidos guardados en este navegador.
+    </p>
+
+    <div class="cupon">
+        <input id="codigoPedido" placeholder="Código del pedido">
+        <button class="boton" onclick="buscarPedido()">Buscar</button>
+    </div>
+
+    <div id="resultadoPedido"></div>
+
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+
+/* CATALOGO COMPLETO */
+
+const datos = [
+
+[1,"Velvet Kiss","Maquillaje",8.50,"labial.jpg",
+"Labial mate aterciopelado.",20,10,"BEST SELLER",["Rose","Cherry","Nude"]],
+
+[2,"Cherry Glaze","Maquillaje",7.50,"gloss.jpg",
+"Gloss de acabado brillante.",18,0,"NEW",["Pink","Cherry","Clear"]],
+
+[3,"Sweet Blush","Maquillaje",12,"rubor.jpg",
+"Rubor de acabado natural.",15,0,"",["Peach","Pink","Berry"]],
+
+[4,"Lavender Dreams","Maquillaje",19.50,"sombras.jpg",
+"Paleta de sombras lila y nude.",12,24,"SALE"],
+
+[5,"Sky High Lashes","Maquillaje",10.50,"rimel.jpg",
+"Máscara de pestañas efecto volumen.",16,0,""],
+
+[6,"Perfect Line","Maquillaje",6.50,"delineador.jpg",
+"Delineador líquido de punta precisa.",20,0,""],
+
+[7,"Soft Skin Foundation","Maquillaje",18,"base.jpg",
+"Base líquida de acabado natural.",14,0,"BEST SELLER",
+["Light","Medium","Tan","Deep"]],
+
+[8,"Flawless Touch","Maquillaje",9.50,"corrector.jpg",
+"Corrector líquido para el rostro.",15,0,"",
+["Light","Medium","Tan","Deep"]],
+
+[9,"Silk Powder","Maquillaje",11,"polvo.jpg",
+"Polvo compacto de textura sedosa.",17,0,""],
+
+[10,"Moonlight Glow","Maquillaje",13.50,"iluminador.jpg",
+"Iluminador con reflejos perlados.",10,0,""],
+
+[11,"Hydra Glow Serum","Skincare",16.50,"serum.jpg",
+"Sérum facial de textura ligera.",20,0,"NEW"],
+
+[12,"Cloud Cream","Skincare",14,"crema.jpg",
+"Crema facial hidratante.",18,0,""],
+
+[13,"Pure Skin Cleanser","Skincare",12.50,"limpiador.jpg",
+"Gel de limpieza facial.",15,0,""],
+
+[14,"Sun Kiss SPF","Skincare",17,"protector.jpg",
+"Protector solar facial.",13,20,"SALE"],
+
+[15,"Rose Water","Skincare",10,"tonico.jpg",
+"Tónico facial refrescante.",16,0,""],
+
+[16,"Dream Mask","Skincare",4.50,"mascarilla.jpg",
+"Mascarilla facial de tela.",30,0,""],
+
+[17,"Golden Heart","Accesorios",12,"collar.jpg",
+"Collar dorado con dije de corazón.",20,0,"BEST SELLER"],
+
+[18,"Lovely Rings","Accesorios",9.50,"anillos.jpg",
+"Set de anillos dorados ajustables.",25,0,"NEW"],
+
+[19,"Pearl Earrings","Accesorios",8.50,"aretes.jpg",
+"Aretes elegantes con perlas.",15,0,""],
+
+[20,"Self Love Kit","Skincare",32,"kit.jpg",
+"Set de cuidado facial.",8,40,"SALE"],
+
+[21,"Sugar Lips","Skincare",8,"exfoliante.jpg",
+"Exfoliante labial de textura suave.",20,0,""],
+
+[22,"Lovely Lip Oil","Maquillaje",11.50,"aceite.jpg",
+"Aceite labial luminoso.",18,0,"NEW",["Pink","Honey","Cherry"]],
+
+[23,"Sweet Bracelet","Accesorios",11.50,"pulsera.jpg",
+"Pulsera dorada con dijes delicados.",20,0,""],
+
+[24,"Pretty Anklet","Accesorios",7.50,"tobillera.jpg",
+"Tobillera dorada minimalista.",20,9,"SALE"]
+
+];
+
+const productos = datos.map(d => ({
+    id:d[0],
+    nombre:d[1],
+    tipo:d[2],
+    precio:d[3],
+    imagen:d[4],
+    descripcion:d[5],
+    stock:d[6],
+    anterior:d[7],
+    etiqueta:d[8],
+    tonos:d[9] || []
+}));
+
+const $ = id => document.getElementById(id);
+
+function leer(clave,defecto){
+    try{
+        return JSON.parse(localStorage.getItem(clave)) ?? defecto;
+    }catch{
+        return defecto;
+    }
+}
+
+function guardar(clave,valor){
+    try{
+        localStorage.setItem(clave,JSON.stringify(valor));
+    }catch{
+        avisar("No se pudo guardar en el navegador.");
+    }
+}
+
+let carrito = leer("kv2_carrito",[]);
+let favoritos = leer("kv2_favoritos",[]);
+let inventario = leer("kv2_inventario",{});
+let pedidos = leer("kv2_pedidos",[]);
+let cliente = leer("kv2_cliente",null);
+
+let categoria = "Todos";
+let cuponActivo = false;
+let pasoActual = 1;
+let ultimoPedido = null;
+let tiempoToast;
+
+function dinero(n){
+    return "$" + Number(n).toFixed(2);
+}
+
+function escapar(s){
+    return String(s).replace(/[&<>"']/g,c=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[c]);
+}
+
+function producto(id){
+    return productos.find(p=>p.id===id);
+}
+
+function disponible(id){
+    return Math.max(0,producto(id).stock-(inventario[id]||0));
+}
+
+function reservado(id){
+    return carrito.filter(i=>i.id===id)
+    .reduce((s,i)=>s+i.cantidad,0);
+}
+
+function abrir(id){
+    if(!$(id).open) $(id).showModal();
+}
+
+function cerrar(id){
+    $(id).close();
+}
+
+function avisar(mensaje){
+    $("toast").textContent=mensaje;
+    $("toast").classList.add("visible");
+
+    clearTimeout(tiempoToast);
+
+    tiempoToast=setTimeout(()=>{
+        $("toast").classList.remove("visible");
+    },2800);
+}
+
+function irCatalogo(){
+    $("catalogo").scrollIntoView();
+}
+
+function irBuscar(){
+    irCatalogo();
+    $("buscar").focus({preventScroll:true});
+}
+
+/* IMAGENES ALTERNATIVAS */
+
+function imagenAlternativa(img){
+
+    if(img.dataset.error) return;
+
+    img.dataset.error="si";
+
+    const svg=`
+    <svg xmlns="http://www.w3.org/2000/svg"
+    width="600" height="600">
+
+    <rect width="600" height="600" fill="#eee5fa"/>
+
+    <circle cx="300" cy="240" r="110" fill="#ddc8ef"/>
+
+    <text x="300" y="270" text-anchor="middle"
+    font-size="90" fill="#79569c">♡</text>
+
+    <text x="300" y="410" text-anchor="middle"
+    font-family="Georgia" font-size="25" fill="#79569c">
+    ${escapar(img.alt)}
+    </text>
+
+    <text x="300" y="450" text-anchor="middle"
+    font-family="Arial" font-size="14" fill="#897c91">
+    KRIVALLÉ BEAUTY
+    </text>
+
+    </svg>`;
+
+    img.src="data:image/svg+xml;charset=utf-8,"+
+    encodeURIComponent(svg);
+}
+
+document.addEventListener("error",e=>{
+    if(e.target.tagName==="IMG"){
+        imagenAlternativa(e.target);
+    }
+},true);
+
+/* FILTROS Y PRODUCTOS */
+
+const categorias=[
+    "Todos","Maquillaje","Skincare",
+    "Accesorios","Ofertas","Favoritos"
+];
+
+function filtrar(tipo){
+    categoria=tipo;
+    $("buscar").value="";
+    mostrarProductos();
+}
+
+function mostrarProductos(){
+
+    $("filtros").innerHTML=categorias.map(c=>`
+        <button class="filtro ${c===categoria?"activo":""}"
+        onclick="filtrar('${c}')">${c}</button>
+    `).join("");
+
+    let texto=$("buscar").value.toLowerCase();
+
+    let lista=productos.filter(p=>{
+
+        let coincide=
+        categoria==="Todos" ||
+        categoria===p.tipo ||
+        (categoria==="Ofertas" && p.anterior>0) ||
+        (categoria==="Favoritos" && favoritos.includes(p.id));
+
+        let busca=(p.nombre+" "+p.tipo+" "+p.descripcion)
+        .toLowerCase().includes(texto);
+
+        return coincide && busca;
+
+    });
+
+    let orden=$("orden").value;
+
+    if(orden==="menor") lista.sort((a,b)=>a.precio-b.precio);
+    if(orden==="mayor") lista.sort((a,b)=>b.precio-a.precio);
+    if(orden==="az") lista.sort((a,b)=>a.nombre.localeCompare(b.nombre));
+
+    $("resultados").textContent=lista.length+" productos encontrados";
+
+    $("productos").innerHTML=lista.map(p=>`
+
+        <article class="producto">
+
+            ${p.etiqueta?`<span class="etiqueta">${p.etiqueta}</span>`:""}
+
+            <button class="corazon ${favoritos.includes(p.id)?"guardado":""}"
+            onclick="favorito(${p.id})" aria-label="Favorito">
+                ${favoritos.includes(p.id)?"♥":"♡"}
+            </button>
+
+            <div class="foto" onclick="verProducto(${p.id})">
+                <img src="imagenes/${p.imagen}" alt="${p.nombre}"
+                onerror="imagenAlternativa(this)" loading="lazy">
+            </div>
+
+            <div class="info">
+
+                <span class="tipo">${p.tipo}</span>
+
+                <h3>${p.nombre}</h3>
+
+                <p class="descripcion">${p.descripcion}</p>
+
+                <div class="precio">
+                    ${dinero(p.precio)}
+                    ${p.anterior?`<del>${dinero(p.anterior)}</del>`:""}
+                </div>
+
+                <p class="stock">
+                    ${disponible(p.id)>0?
+                    "● "+disponible(p.id)+" disponibles":"Agotado"}
+                </p>
+
+                <button class="agregar"
+                ${disponible(p.id)<=reservado(p.id)?"disabled":""}
+                onclick="seleccionar(${p.id})">
+
+                    ${p.tonos.length?"Elegir tono":"Agregar a mi bag"} +
+
+                </button>
+
+            </div>
+
+        </article>
+
+    `).join("") || '<div class="vacio">No encontramos productos ♡</div>';
+
+    $("numFavoritos").textContent=favoritos.length;
+}
+
+function favorito(id){
+
+    if(favoritos.includes(id)){
+        favoritos=favoritos.filter(f=>f!==id);
+        avisar("Eliminado de favoritos");
+    }else{
+        favoritos.push(id);
+        avisar("Guardado en favoritos ♡");
+    }
+
+    guardar("kv2_favoritos",favoritos);
+    mostrarProductos();
+}
+
+/* DETALLE INDIVIDUAL */
+
+function seleccionar(id){
+
+    if(producto(id).tonos.length){
+        verProducto(id);
+    }else{
+        agregar(id,"Único");
+    }
+}
+
+function verProducto(id){
+
+    let p=producto(id);
+
+    $("detalleProducto").innerHTML=`
+
+        <div class="detalle">
+
+            <img src="imagenes/${p.imagen}" alt="${p.nombre}"
+            onerror="imagenAlternativa(this)">
+
+            <div>
+
+                <div class="mini">${p.tipo}</div>
+
+                <h2>${p.nombre}</h2>
+
+                <p class="muted">${p.descripcion}</p>
+
+                <div class="precio">${dinero(p.precio)}</div>
+
+                <p class="stock">${disponible(id)} disponibles</p>
+
+                <label>Selecciona tu variante:</label>
+
+                <select id="tono" style="width:100%;margin:15px 0">
+
+                    ${(p.tonos.length?p.tonos:["Único"])
+                    .map(t=>`<option>${t}</option>`).join("")}
+
+                </select>
+
+                <button class="boton completo"
+                ${disponible(id)<=reservado(id)?"disabled":""}
+                onclick="agregarDetalle(${id})">
+
+                    Agregar al carrito ♡
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+    abrir("modalProducto");
+}
+
+function agregarDetalle(id){
+
+    if(agregar(id,$("tono").value)){
+        cerrar("modalProducto");
+    }
+}
+
+/* CARRITO */
+
+function agregar(id,tono){
+
+    if(reservado(id)>=disponible(id)){
+        avisar("No hay más unidades disponibles.");
+        return false;
+    }
+
+    let item=carrito.find(i=>i.id===id && i.tono===tono);
+
+    if(item){
+        item.cantidad++;
+    }else{
+        carrito.push({id,tono,cantidad:1});
+    }
+
+    actualizarCarrito();
+    avisar("Agregado a tu beauty bag ♡");
+
+    return true;
+}
+
+function cambiarCantidad(i,cambio){
+
+    let item=carrito[i];
+
+    if(!item) return;
+
+    if(cambio>0 && reservado(item.id)>=disponible(item.id)){
+        avisar("Stock máximo alcanzado.");
+        return;
+    }
+
+    item.cantidad+=cambio;
+
+    if(item.cantidad<=0) carrito.splice(i,1);
+
+    actualizarCarrito();
+}
+
+function eliminar(i){
+    carrito.splice(i,1);
+    actualizarCarrito();
+}
+
+function calcular(retiro=false){
+
+    let subtotal=carrito.reduce((s,i)=>
+    s+producto(i.id).precio*i.cantidad,0);
+
+    subtotal=Math.round(subtotal*100)/100;
+
+    let descuento=cuponActivo?
+    Math.round(subtotal*10)/100:0;
+
+    let envio=retiro || subtotal>=50 || subtotal===0?0:3;
+
+    return {
+        subtotal,
+        descuento,
+        envio,
+        total:subtotal-descuento+envio
+    };
+}
+
+function htmlTotales(c){
+
+    return `
+    <div class="resumen">
+
+        <div class="fila">
+            <span>Subtotal</span>
+            <span>${dinero(c.subtotal)}</span>
+        </div>
+
+        <div class="fila">
+            <span>Descuento</span>
+            <span>-${dinero(c.descuento)}</span>
+        </div>
+
+        <div class="fila">
+            <span>Envío</span>
+            <span>${dinero(c.envio)}</span>
+        </div>
+
+        <div class="fila total">
+            <span>Total</span>
+            <span>${dinero(c.total)}</span>
+        </div>
+
+    </div>`;
+}
+
+function actualizarCarrito(){
+
+    $("itemsCarrito").innerHTML=carrito.map((i,n)=>{
+
+        let p=producto(i.id);
+
+        return `
+        <div class="item">
+
+            <img src="imagenes/${p.imagen}" alt="${p.nombre}"
+            onerror="imagenAlternativa(this)">
+
+            <div class="item-info">
+
+                <strong>${p.nombre}</strong>
+
+                <p class="muted">${escapar(i.tono)}</p>
+
+                <p>${dinero(p.precio*i.cantidad)}</p>
+
+                <div class="cantidad">
+
+                    <button onclick="cambiarCantidad(${n},-1)">−</button>
+
+                    <span>${i.cantidad}</span>
+
+                    <button onclick="cambiarCantidad(${n},1)">+</button>
+
+                </div>
+
+            </div>
+
+            <button class="cerrar" onclick="eliminar(${n})">×</button>
+
+        </div>`;
+
+    }).join("") || '<div class="vacio">Tu carrito está vacío ♡</div>';
+
+    let c=calcular();
+
+    $("totalesCarrito").innerHTML=htmlTotales(c);
+
+    $("numCarrito").textContent=
+    carrito.reduce((s,i)=>s+i.cantidad,0);
+
+    $("mensajeEnvio").textContent=c.subtotal>=50?
+    "¡Conseguiste envío gratis!":
+    "Te faltan "+dinero(50-c.subtotal)+" para envío gratis.";
+
+    $("progreso").style.width=
+    Math.min(100,c.subtotal/50*100)+"%";
+
+    guardar("kv2_carrito",carrito);
+
+    mostrarProductos();
+}
+
+function aplicarCupon(){
+
+    cuponActivo=$("cupon").value.trim().toUpperCase()==="KRIVALLE10";
+
+    actualizarCarrito();
+
+    avisar(cuponActivo?
+    "¡10% de descuento aplicado!":"Cupón no válido");
+}
+
+/* CUENTA DEL CLIENTE */
+
+function abrirCuenta(){
+
+    if(cliente){
+
+        $("contenidoCuenta").innerHTML=`
+
+            <div class="resumen">
+
+                <h3>Hola, ${escapar(cliente.nombre)} ♡</h3>
+
+                <p class="muted">${escapar(cliente.correo)}</p>
+
+            </div>
+
+            <p class="aviso">
+                Perfil de demostración guardado en este navegador.
+            </p>
+
+            <button class="boton completo"
+            onclick="cerrar('modalCuenta');abrirSeguimiento()">
+                Consultar pedidos
+            </button>
+
+            <button class="boton secundario completo"
+            onclick="salirCuenta()">
+                Eliminar perfil local
+            </button>
+
+        `;
+
+    }else{
+
+        $("contenidoCuenta").innerHTML=`
+
+            <form onsubmit="registrarCliente(event)">
+
+                <p class="muted" style="margin-bottom:20px">
+                    Únete al Beauty Club de KriVallé.
+                </p>
+
+                <label>Nombre ficticio</label>
+
+                <input id="registroNombre" required>
+
+                <label>Correo de ejemplo</label>
+
+                <input id="registroCorreo" type="email" required>
+
+                <div class="aviso">
+                    No se solicita contraseña.
+                    Este perfil no es una cuenta autenticada.
+                </div>
+
+                <button class="boton completo">
+                    Unirme al Beauty Club
+                </button>
+
+            </form>
+
+        `;
+    }
+
+    abrir("modalCuenta");
+}
+
+function registrarCliente(e){
+
+    e.preventDefault();
+
+    cliente={
+        nombre:$("registroNombre").value.trim(),
+        correo:$("registroCorreo").value.trim()
+    };
+
+    guardar("kv2_cliente",cliente);
+
+    abrirCuenta();
+}
+
+function salirCuenta(){
+
+    cliente=null;
+    guardar("kv2_cliente",null);
+    abrirCuenta();
+}
+
+/* PROVINCIAS */
+
+const provincias=[
+    "Azuay","Bolívar","Cañar","Carchi",
+    "Chimborazo","Cotopaxi","El Oro","Esmeraldas",
+    "Galápagos","Guayas","Imbabura","Loja",
+    "Los Ríos","Manabí","Morona Santiago","Napo",
+    "Orellana","Pastaza","Pichincha","Santa Elena",
+    "Santo Domingo de los Tsáchilas","Sucumbíos",
+    "Tungurahua","Zamora Chinchipe"
+];
+
+$("provincia").innerHTML=
+'<option value="">Seleccionar provincia</option>'+
+provincias.map(p=>`<option>${p}</option>`).join("");
+
+/* PROCESO DE COMPRA */
+
+function iniciarCompra(){
+
+    if(!carrito.length){
+        alert("Tu carrito está vacío.");
+        return;
+    }
+
+    cerrar("modalCarrito");
+
+    $("formCompra").reset();
+
+    if(cliente){
+        $("nombre").value=cliente.nombre;
+        $("correo").value=cliente.correo;
+    }
+
+    cambiarPaso(1);
+    mostrarPago();
+    abrir("modalCompra");
+}
+
+function cambiarPaso(n){
+
+    pasoActual=n;
+
+    document.querySelectorAll(".etapa").forEach(e=>{
+        e.classList.remove("activa");
+    });
+
+    $("etapa"+n).classList.add("activa");
+
+    $("pasos").innerHTML=
+    ["Información","Entrega","Pago","Confirmar"]
+    .map((p,i)=>`
+
+        <div class="paso ${i+1<=n?"activo":""}">
+            <span>${i+1}</span>${p}
+        </div>
+
+    `).join("");
+
+    if(n===4) mostrarResumen();
+
+    $("modalCompra").scrollTop=0;
+}
+
+function siguientePaso(){
+
+    let campos=$("etapa"+pasoActual)
+    .querySelectorAll("input,select,textarea");
+
+    for(let campo of campos){
+        if(!campo.reportValidity()) return;
+    }
+
+    if(pasoActual<4) cambiarPaso(pasoActual+1);
+}
+
+function mostrarPago(){
+
+    let metodo=$("pago").value;
+
+    if(metodo==="Tarjeta de crédito o débito"){
+
+        $("contenidoPago").innerHTML=`
+
+            <div class="tarjeta">
+
+                <div class="fila">
+                    <strong>KriVallé Beauty</strong>
+                    <strong>VISA</strong>
+                </div>
+
+                <div class="chip"></div>
+
+                <div class="numero">4242 4242 4242 4242</div>
+
+                <div class="fila">
+                    <span>DEMO CLIENT</span>
+                    <span>12/30</span>
+                </div>
+
+            </div>
+
+            <div class="aviso">
+                Tarjeta de prueba preconfigurada.
+                No introduzcas información bancaria real.
+            </div>
+
+        `;
+
+    }else{
+
+        $("contenidoPago").innerHTML=`
+
+            <div class="resumen">
+
+                <h3>${escapar(metodo)}</h3>
+
+                <p class="muted">
+                    Este método de pago se simulará.
+                    No se realizará ningún cobro.
+                </p>
+
+            </div>
+
+        `;
+    }
+}
+
+function mostrarResumen(){
+
+    let c=calcular($("entrega").value==="retiro");
+
+    $("resumenCompra").innerHTML=`
+
+        <div class="resumen">
+
+            ${carrito.map(i=>`
+
+                <div class="fila">
+
+                    <span>
+                        ${i.cantidad} × ${producto(i.id).nombre}
+                        (${escapar(i.tono)})
+                    </span>
+
+                    <span>${dinero(producto(i.id).precio*i.cantidad)}</span>
+
+                </div>
+
+            `).join("")}
+
+        </div>
+
+        ${htmlTotales(c)}
+
+        <div class="resumen">
+
+            <h3>Datos de entrega</h3>
+
+            <p class="muted">
+                ${escapar($("nombre").value)}
+                ${escapar($("apellido").value)}
+            </p>
+
+            <p class="muted">
+                ${escapar($("ciudad").value)},
+                ${escapar($("provincia").value)}
+            </p>
+
+            <p class="muted">${escapar($("direccion").value)}</p>
+
+            <p class="muted">${escapar($("pago").value)}</p>
+
+        </div>
+
+    `;
+}
+
+function confirmarCompra(e){
+
+    e.preventDefault();
+
+    if(pasoActual!==4 || !$("aceptar").checked) return;
+
+    if(!carrito.length) return;
+
+    for(let i of carrito){
+
+        if(reservado(i.id)>disponible(i.id)){
+            alert("Stock insuficiente.");
+            return;
+        }
+    }
+
+    let c=calcular($("entrega").value==="retiro");
+
+    let pedido={
+
+        codigo:"KV-"+Date.now().toString(36).toUpperCase(),
+
+        fecha:new Date().toLocaleString("es-EC"),
+
+        nombre:$("nombre").value.trim(),
+
+        ciudad:$("ciudad").value.trim(),
+
+        metodo:$("pago").value,
+
+        entrega:$("entrega").value,
+
+        productos:carrito.map(i=>({
+            nombre:producto(i.id).nombre,
+            tono:i.tono,
+            cantidad:i.cantidad,
+            precio:producto(i.id).precio
+        })),
+
+        ...c
+
+    };
+
+    carrito.forEach(i=>{
+
+        inventario[i.id]=(inventario[i.id]||0)+i.cantidad;
+
+    });
+
+    pedidos.push(pedido);
+
+    ultimoPedido=pedido;
+
+    guardar("kv2_pedidos",pedidos);
+    guardar("kv2_inventario",inventario);
+
+    carrito=[];
+    cuponActivo=false;
+
+    $("cupon").value="";
+
+    actualizarCarrito();
+
+    $("confirmacion").innerHTML=`
+
+        <h3>${pedido.codigo}</h3>
+
+        <p class="muted">${escapar(pedido.fecha)}</p>
+
+        <div class="fila total">
+            <span>Total</span>
+            <span>${dinero(pedido.total)}</span>
+        </div>
+
+        <p class="muted">
+            Guarda tu código. No se ha realizado ningún cobro.
+        </p>
+
+    `;
+
+    $("formCompra").reset();
+
+    cerrar("modalCompra");
+
+    abrir("modalExito");
+}
+
+/* SEGUIMIENTO */
+
+function abrirSeguimiento(){
+
+    $("resultadoPedido").innerHTML="";
+
+    $("codigoPedido").value=pedidos.length?
+    pedidos[pedidos.length-1].codigo:"";
+
+    abrir("modalSeguimiento");
+}
+
+function buscarPedido(){
+
+    let codigo=$("codigoPedido").value.trim().toUpperCase();
+
+    let p=pedidos.find(p=>p.codigo===codigo);
+
+    if(!p){
+
+        $("resultadoPedido").innerHTML=
+        '<div class="aviso">Pedido no encontrado.</div>';
+
+        return;
+    }
+
+    ultimoPedido=p;
+
+    $("resultadoPedido").innerHTML=`
+
+        <div class="resumen">
+
+            <h3>Pedido ${escapar(p.codigo)}</h3>
+
+            <p class="muted">${escapar(p.fecha)}</p>
+
+            <div class="fila total">
+                <span>Total</span>
+                <span>${dinero(p.total)}</span>
+            </div>
+
+        </div>
+
+        <div class="aviso">
+
+            <p>● Pedido confirmado</p>
+            <br>
+            <p>○ En preparación</p>
+            <br>
+            <p>○ En camino</p>
+            <br>
+            <p>○ Entregado</p>
+            <br>
+            <p>Seguimiento ilustrativo. Sin envío real.</p>
+
+        </div>
+
+        <button class="boton completo"
+        onclick="descargarComprobante()">
+            Descargar comprobante
+        </button>
+
+    `;
+}
+
+/* COMPROBANTE */
+
+function descargarComprobante(){
+
+    if(!ultimoPedido) return;
+
+    let p=ultimoPedido;
+
+    let texto=`
+KRIVALLÉ BEAUTY
+Tu belleza, tu esencia.
+
+COMPROBANTE DE PEDIDO SIMULADO
+
+Código: ${p.codigo}
+Fecha: ${p.fecha}
+Cliente: ${p.nombre}
+Ciudad: ${p.ciudad}
+Método de pago: ${p.metodo}
+
+PRODUCTOS
+-----------------------------------
+
+${p.productos.map(i=>
+i.cantidad+" x "+i.nombre+" ("+i.tono+") - "+
+dinero(i.precio*i.cantidad)).join("\n")}
+
+-----------------------------------
+
+Subtotal: ${dinero(p.subtotal)}
+Descuento: ${dinero(p.descuento)}
+Envío: ${dinero(p.envio)}
+TOTAL: ${dinero(p.total)}
+
+Gracias por elegir KriVallé Beauty.
+
+Proyecto académico.
+No válido como factura tributaria.
+No se ha realizado ningún cobro real.
+`;
+
+    let archivo=new Blob([texto],{
+        type:"text/plain;charset=utf-8"
+    });
+
+    let url=URL.createObjectURL(archivo);
+
+    let a=document.createElement("a");
+
+    a.href=url;
+    a.download="Pedido-"+p.codigo+".txt";
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* INICIAR TIENDA */
+
+carrito=carrito.filter(i=>
+productos.some(p=>p.id===i.id) &&
+Number.isInteger(i.cantidad) &&
+i.cantidad>0);
+
+document.querySelectorAll("img").forEach(img=>{
+    if(img.complete && !img.naturalWidth){
+        imagenAlternativa(img);
+    }
+});
+
+actualizarCarrito();
+
+</script>
+
+</body>
+</html>
